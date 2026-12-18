@@ -10,7 +10,7 @@ RUN git clone https://github.com/adnanh/webhook.git /build \
 
 
 # --- Final Stage ---
-FROM python:3.14.10-alpine3.24@sha256:eb2c62658b8d51bff0acc408504b76521d02030de56a8a3c1e830083e89b89d2
+FROM python:3.15.3-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0a06ecc3a158764db1d9f1
 
 ENV WEBHOOK_URL_PREFIX="wiki/hooks"
 
