@@ -1,0 +1,52 @@
+ignore:
+  - vulnerability: CVE-2025-3891
+    package:
+      name: apache2
+      type: apk
+    reason: >
+      Tier 4 - risk accepted, ref guidelines/security/accepted-risks.md.
+      False positive: affects mod_auth_openidc, which is neither installed
+      nor loaded in config/apache2.conf.
+      Next review date: 2027-02-16
+
+  - vulnerability: CVE-2026-107784
+    package:
+      name: python
+      type: binary
+    reason: >
+      Tier 4 - risk accepted, ref guidelines/security/accepted-risks.md.
+      Not reachable: Windows-only tarfile flaw, image is Linux.
+      Fixed in CPython 3.15.3, Grype only lists 3.16.0.
+      Next review date: 2027-02-16
+
+  - vulnerability: CVE-2026-115559
+    package:
+      name: python
+      type: binary
+    reason: >
+      Tier 4 - risk accepted, ref guidelines/security/accepted-risks.md.
+      Not reachable: imaplib is not used.
+      Fixed in CPython 3.15.3, Grype only lists 3.16.0.
+      Next review date: 2027-02-16
+
+  - vulnerability: CVE-2026-19552
+    package:
+      name: python
+      type: binary
+    reason: >
+      Tier 4 - risk accepted, ref guidelines/security/accepted-risks.md.
+      Not reachable: ssl.get_server_certificate() is not used.
+      Fix expected in CPython 3.15.4.
+      Next review date: 2027-02-16
+
+  # Temporary: remove once fixed in the base image and in the Grype DB.
+  - vulnerability: CVE-2026-147483
+    package:
+      name: python
+      type: binary
+    reason: >
+      Tier 4 - risk accepted, ref guidelines/security/accepted-risks.md.
+      Limited exposure: http.client is only used by the htmlproofer link
+      check in docs CI, which is disabled by default.
+      Fix expected in CPython 3.15.4.
+      Next review date: 2027-01-31

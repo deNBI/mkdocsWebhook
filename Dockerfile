@@ -1,5 +1,5 @@
 # --- Build Stage for Webhook ---
-FROM golang:1.27.3-alpine3.24@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS builder
+FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS builder
 
 RUN apk upgrade --no-cache && apk add --no-cache git
 
@@ -10,7 +10,7 @@ RUN git clone https://github.com/adnanh/webhook.git /build \
 
 
 # --- Final Stage ---
-FROM python:3.14.10-alpine3.24@sha256:eb2c62658b8d51bff0acc408504b76521d02030de56a8a3c1e830083e89b89d2
+FROM python:3.15.3-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0a06ecc3a158764db1d9f1
 
 ENV WEBHOOK_URL_PREFIX="wiki/hooks"
 
