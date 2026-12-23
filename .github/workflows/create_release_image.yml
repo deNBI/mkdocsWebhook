@@ -13,7 +13,7 @@ jobs:
       runs_on: '["ubuntu-latest"]'
       notify_matrix: true
     secrets:
-      OCI_USERNAME: ${{ secrets.OCI_DENBI_TOKEN }}
+      OCI_USERNAME: ${{ secrets.OCI_DENBI_USERNAME }}
       OCI_TOKEN: ${{ secrets.OCI_DENBI_TOKEN }}
       CUSTOM_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       MATRIX_ACCESS_TOKEN: ${{ secrets.MATRIX_ACCESS_TOKEN }}
