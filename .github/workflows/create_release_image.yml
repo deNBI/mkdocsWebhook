@@ -10,6 +10,7 @@ jobs:
       image_name: oci.bi.denbi.de/denbicloud/mkdocswebhook
       image_tag: ${{ github.ref_name }}
       dockerfile: Dockerfile
+      runs_on: '["ubuntu-latest"]'
       notify_matrix: true
     secrets:
       OCI_USERNAME: ${{ secrets.OCI_USERNAME }}
